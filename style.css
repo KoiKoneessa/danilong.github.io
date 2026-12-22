@@ -1,0 +1,103 @@
+/* COLORS: change one here and it changes everywhere on the page. */
+:root {
+  --spruce: #0f4543;
+  --ink: #14302f;
+  --paper: #f5f8f7;
+  --line: #b9cbc8;
+  --ochre: #edb853;
+}
+
+/* BASICS */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Atkinson Hyperlegible", Verdana, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3, dt {
+  font-family: "Zilla Slab", Rockwell, Georgia, serif;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+p, ul, ol, dl, dd, figure { margin: 0; }
+p + p { margin-top: 1rem; }
+ul, ol { padding: 0; list-style: none; }
+
+a { color: inherit; text-underline-offset: 0.2em; }
+a:focus-visible { outline: 3px solid var(--ochre); outline-offset: 4px; }
+
+/* COVER */
+.cover {
+  background: var(--spruce);
+  color: white;
+  padding: 3rem 1.5rem;
+  display: grid;
+  gap: 3rem;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2.75rem, 7vw, 5.25rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.lead { font-size: 1.3rem; max-width: 32rem; margin-bottom: 2rem; }
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.25rem;
+  background: var(--ochre);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.button:hover { background: white; }
+
+figure img { display: block; width: 100%; max-width: 27rem; height: auto; margin: 0 auto 1.5rem; }
+figcaption { max-width: 32rem; margin: 0 auto; }
+
+/* The key to the agate: each square matches a band. */
+.bands { margin-top: 1rem; display: grid; gap: 0.4rem 1.5rem; }
+.bands li { display: flex; align-items: center; gap: 0.75rem; }
+.bands li::before { content: ""; flex: none; width: 1.1rem; height: 1.1rem; background: var(--band); border: 1px solid white; }
+.philosophy { --band: #a63a34; }
+.teaching   { --band: #e0a030; }
+.trade      { --band: #f3eee2; }
+.it         { --band: #6f93a8; }
+.community  { --band: #704b74; }
+.forming    { --band: #c3d9df; }
+
+/* GUIDE ENTRIES */
+main { max-width: 64rem; margin: 0 auto; padding: 1rem 1.5rem 3rem; }
+section { padding: 2.5rem 0; display: grid; gap: 1rem; }
+section + section { border-top: 1px solid var(--line); }
+h2 { margin: 0; font-size: 1.75rem; }
+h3, dt { margin: 0 0 0.35rem; font-size: 1.3rem; }
+section > * { max-width: 40rem; }
+.sightings { display: grid; gap: 1.75rem; }
+dd + dt { margin-top: 1.5rem; }
+
+/* FOOTER */
+footer { background: var(--spruce); color: white; padding: 2.5rem 1.5rem; }
+footer p { max-width: 61rem; margin: 0 auto; }
+
+/* WIDER SCREENS: the phone layout above comes first, then this adds columns. */
+@media (min-width: 30rem) {
+  .bands { grid-template: repeat(3, auto) / auto auto; grid-auto-flow: column; }
+}
+
+@media (min-width: 56rem) {
+  .cover {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 4rem max(1.5rem, calc((100vw - 72rem) / 2));
+  }
+  section { grid-template-columns: 16rem 1fr; gap: 3rem; }
+}
